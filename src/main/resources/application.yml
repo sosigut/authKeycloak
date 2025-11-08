@@ -1,0 +1,29 @@
+server:
+  port: 8082
+
+spring:
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: myapp
+            client-secret: "R0gWJ4vbzPPQ7QR7SU46KV8DzxjtUzZ7"
+            scope: openid,profile,email
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/keycloak"
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8081/realms/myrealm
+            user-name-attribute: preferred_username
+
+keycloak:
+  auth-server-url: http://localhost:8081
+  realm: myrealm
+  resource: myapp
+  public-client: true

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Вход в систему</h1>
+    <div class="auth-form">
+        <a th:href="@{/oauth2/authorization/keycloak}" class="btn btn-primary">
+            Войти через Keycloak
+        </a>
+    </div>
+    <div th:if="${param.error}" class="error">
+        Ошибка входа. Попробуйте еще раз.
+    </div>
+    <div th:if="${param.success}" class="success">
+        Регистрация успешна! Теперь вы можете войти.
+    </div>
+    <a th:href="@{/register}" class="link">Нет аккаунта? Зарегистрируйтесь</a>
+</div>
+</body>
+</html>
